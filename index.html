@@ -1,1 +1,343 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurd Movies | بەستەرە فەرمییەکان</title>
+    <link href='https://mstafanahro.github.io/kurddoblazh/mustafa-font1.css' media='all' rel='stylesheet'/>
+    
+    <!-- Font Awesome 5 Free -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'Mustafa-Font';
+            font-display: swap;
+        }
 
+        :root {
+            --bg-color: #121212;
+            --card-bg: rgba(21, 21, 21, 0.9);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #9e9e9e;
+            --accent-red: #e50914;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Mustafa-Font', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+            position: relative;
+            overflow-x: hidden;
+            /* باکگراوندی دارکی جوڵاو بە پلەی ڕەش و خۆڵەمێشی */
+            background: linear-gradient(-45deg, #0b0b0b, #1a1a1a, #101010, #1f1f1f);
+            background-size: 400% 400%;
+            animation: darkMonoMove 14s ease infinite;
+        }
+
+        @keyframes darkMonoMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* تیشکی شاراوەی دارک لە باکگراوند */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.22;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 11s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 260px;
+            height: 260px;
+            background: #2b2b2b;
+            top: -80px;
+            right: -60px;
+        }
+
+        .orb-2 {
+            width: 240px;
+            height: 240px;
+            background: #1d1d1d;
+            bottom: -70px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, 35px) scale(1.15); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* بەشی لۆگۆ و ناو */
+        .profile-header {
+            margin-bottom: 35px;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            width: 106px;
+            height: 106px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 24px rgba(0, 0, 0, 0.65);
+        }
+
+        /* لێواری خولاوەی دارک و سووری کاڵ */
+        .logo-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                #e50914 95deg,
+                #555555 150deg,
+                transparent 210deg,
+                transparent 360deg
+            );
+            animation: rotateBorder 3.2s linear infinite;
+        }
+
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-box {
+            position: relative;
+            width: 98px;
+            height: 98px;
+            border-radius: 50%;
+            background: #121212;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .brand-name span {
+            color: var(--accent-red);
+        }
+
+        .bio {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* بەشی لینکەکان */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card:active {
+            transform: scale(0.97);
+        }
+
+        .link-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e2e2;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .link-text {
+            text-align: right;
+        }
+
+        .link-title {
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .link-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: inline-block;
+        }
+
+        .arrow-icon {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: transform 0.25s ease;
+        }
+
+        /* هۆڤەری دارکی یەکگرتوو */
+        .link-card:hover {
+            background-color: #1c1c1c;
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+        }
+
+        .link-card:hover .icon-circle {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .link-card:hover .arrow-icon {
+            transform: translateX(-4px);
+            color: var(--text-main);
+        }
+
+        /* فووتر */
+        footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- تیشکە جوڵاوەکانی باکگراوند -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="container">
+        <!-- بەشی سەرەوە -->
+        <div class="profile-header">
+            <div class="logo-wrapper">
+                <div class="logo-box">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2k0hu2depousJIoB6mxEyOP3WGOED6xWflCeiHgKFCgtl0WvMU5jop6VIRqG7PKt735D__Hiyb9FD_f_gQ0JgsmoUh5b0UqRJQulyFWbFifWOZZ6mG8AFwq8Deng1CCQ6_A2gYK0zzvnSAuBSQbLJxiDG91l0WdaZPoieo-wuqJOlVxJzZJmXKq-MCG8g/s1600/playstore-icon.png" alt="Kurd Movies">
+                </div>
+            </div>
+            <h1 class="brand-name">Kurd <span>Movies</span></h1>
+            <p class="bio">بینەری نوێترین فیلم، زنجیرە و ئەنیمییەکان بن بە دۆبلاژی کوردی</p>
+        </div>
+
+        <!-- بەشی لینکەکان -->
+        <div class="links-list">
+            
+            <!-- ١. سایتی سەرەکی -->
+            <a href="https://kurd--movies.blogspot.com" target="_blank" rel="noopener" class="link-card">
+                <div class="link-content">
+                    <div class="icon-circle">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="link-text">
+                        <span class="link-title">سایتی سەرەکی کورد مۆڤیس</span>
+                        <span class="link-sub" dir="ltr">kurd--movies.blogspot.com</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- ٢. تیلیگرام -->
+            <a href="https://t.me/KURD_MOVIES_HD" target="_blank" rel="noopener" class="link-card">
+                <div class="link-content">
+                    <div class="icon-circle">
+                        <i class="fab fa-telegram-plane"></i>
+                    </div>
+                    <div class="link-text">
+                        <span class="link-title">کەناڵی تیلیگرام</span>
+                        <span class="link-sub" dir="ltr">@KURD_MOVIES_HD</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- ٣. فەیسبووک -->
+            <a href="https://www.facebook.com/share/1JX85NT8ta/" target="_blank" rel="noopener" class="link-card">
+                <div class="link-content">
+                    <div class="icon-circle">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="link-text">
+                        <span class="link-title">پەیجی فەیسبووک</span>
+                        <span class="link-sub">فۆڵۆمان بکەن بۆ هەواڵ و نوێکارییەکان</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+        </div>
+
+        <footer>
+            <p>© 2027 Kurd Movies - هەموو مافێک پارێزراوە</p>
+        </footer>
+    </div>
+
+</body>
+</html>
